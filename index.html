@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور الهدى - المصحف الشريف</title>
+    <!-- Open Graph -->
+    <meta property="og:title" content="نور الهدى - المصحف الشريف">
+    <meta property="og:description" content="موقع متكامل لقراءة وتحميل القرآن الكريم بصيغة PDF، مع معرض صور إسلامية">
+    <meta property="og:image" content="https://your-github-username.github.io/noor-alhuda/images/og-image.jpg">
+    <meta property="og:url" content="https://your-github-username.github.io/noor-alhuda">
+    <meta property="og:type" content="website">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+        body {
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(145deg, #0f2b3d, #1a4b6d);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #ffb347;
+        }
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+        header h1 span {
+            color: #ffd966;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+        .social-links {
+            margin-top: 1.5rem;
+        }
+        .social-links a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            margin: 0 8px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .social-links a:hover {
+            background: #ffb347;
+            color: #0f2b3d;
+            transform: translateY(-5px);
+        }
+        /* ===== NAVIGATION ===== */
+        nav {
+            background: white;
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-bottom: 2px solid #e9ecef;
+        }
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        nav ul li a i {
+            color: #ffb347;
+        }
+        nav ul li a:hover {
+            background: #1a4b6d;
+            color: white;
+        }
+        nav ul li a:hover i {
+            color: white;
+        }
+        /* ===== MAIN ===== */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        section {
+            margin-bottom: 4rem;
+        }
+        h2 {
+            font-size: 2.5rem;
+            color: #0f2b3d;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 i {
+            color: #ffb347;
+            font-size: 2.2rem;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb347, #1a4b6d);
+            border-radius: 2px;
+        }
+        /* ===== CARDS GRID ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 15px;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffb347, #1a4b6d);
+            opacity: 0.5;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -8px rgba(26,75,109,0.2);
+            border-color: #ffb347;
+        }
+        .card i {
+            font-size: 2.8rem;
+            color: #ffb347;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f2b3d;
+            margin-bottom: 8px;
+        }
+        .card p {
+            color: #5f6c7a;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .btn {
+            background: #f0f4f9;
+            color: #1e293b;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            flex: 1;
+        }
+        .btn i {
+            font-size: 1rem;
+            margin: 0;
+            color: inherit;
+        }
+        .btn-primary {
+            background: #1a4b6d;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0f2b3d;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1a4b6d;
+        }
+        .btn-outline:hover {
+            background: #1a4b6d;
+            color: white;
+        }
+        /* ===== PDF VIEWER SECTION (صفحة منفصلة داخلية) ===== */
+        .pdf-section {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+        }
+        .pdf-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .pdf-header h3 {
+            font-size: 1.8rem;
+            color: #0f2b3d;
+        }
+        .pdf-header .btn {
+            width: auto;
+            padding: 12px 25px;
+        }
+        .pdf-viewer {
+            width: 100%;
+            height: 80vh;
+            min-height: 500px;
+            border: none;
+            border-radius: 20px;
+            background: #f1f5f9;
+        }
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px 15px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transition: 0.25s;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay a {
+            color: white;
+            background: #ffb347;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .gallery-overlay a:hover {
+            background: #1a4b6d;
+            transform: scale(1.1);
+        }
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px black;
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-download {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffb347;
+            color: #0f2b3d;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-download:hover {
+            background: white;
+        }
+        /* ===== FOOTER ===== */
+        footer {
+            background: #0f2b3d;
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid #ffb347;
+        }
+        footer a {
+            color: #ffb347;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        /* ===== LOADER ===== */
+        .loader {
+            border: 5px solid #e9ecef;
+            border-top: 5px solid #ffb347;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 0.8s linear infinite;
+            margin: 30px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .pdf-header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>﴿ نُـور <span>الـهُـدَى</span> ﴾</h1>
+        <p>مصحف إلكتروني متكامل لقراءة وتحميل السور القرآنية بصيغة PDF، مع مجموعة راقية من الصور الإسلامية</p>
+        <div class="social-links">
+            <a href="https://whatsapp.com/channel/0029VbBwiyT7T8bOsBzQKT28" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://t.me/asd_1v1" target="_blank"><i class="fab fa-telegram"></i></a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li><a href="#quran"><i class="fas fa-quran"></i> القرآن</a></li>
+            <li><a href="#gallery"><i class="fas fa-images"></i> المعرض</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- القسم الرئيسي -->
+        <section id="home">
+            <h2><i class="fas fa-mosque"></i> مرحباً بك</h2>
+            <div class="card" style="background: linear-gradient(145deg, #1a4b6d, #0f2b3d); color: white; border: none; padding: 30px;">
+                <i class="fas fa-quran" style="color: #ffb347; font-size: 4rem;"></i>
+                <h3 style="color: white;">القرآن الكريم بين يديك</h3>
+                <p style="color: #ddd;">اختر أي سورة لقراءتها مباشرة أو تحميلها بصيغة PDF عالية الجودة. نقدم لك جميع سور القرآن الكريم كاملة.</p>
+                <a href="#quran" class="btn btn-primary" style="width: auto; padding: 12px 30px; margin-top: 10px;">استعرض السور <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </section>
+
+        <!-- قسم القرآن -->
+        <section id="quran">
+            <h2><i class="fas fa-quran"></i> فهرس السور</h2>
+            <p class="section-desc">اختر السورة لقراءتها أو تحميلها بصيغة PDF:</p>
+            <div class="cards-grid" id="sura-list">
+                <div class="loader"></div>
+            </div>
+
+            <!-- عرض PDF عند الاختيار (يظهر كصفحة ثانية) -->
+            <div id="pdf-section" class="pdf-section" style="display: none;">
+                <div class="pdf-header">
+                    <h3 id="pdf-title">عرض السورة</h3>
+                    <div>
+                        <button class="btn btn-outline" id="close-pdf"><i class="fas fa-times"></i> إغلاق</button>
+                        <a id="download-pdf-link" class="btn btn-primary" download><i class="fas fa-download"></i> تحميل PDF</a>
+                    </div>
+                </div>
+                <iframe id="pdf-iframe" class="pdf-viewer" src=""></iframe>
+            </div>
+        </section>
+
+        <!-- قسم معرض الصور -->
+        <section id="gallery">
+            <h2><i class="fas fa-images"></i> معرض الصور الإسلامية</h2>
+            <div class="gallery-grid" id="image-gallery">
+                <!-- يتم التعبئة بواسطة JS -->
+                <div class="loader"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- مودال عرض الصور المكبرة -->
+    <div id="image-modal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <a id="modal-download" class="modal-download" download><i class="fas fa-download"></i> تحميل الصورة</a>
+    </div>
+
+    <footer>
+        <p>© 2025 نور الهدى - جميع الحقوق محفوظة</p>
+        <p>تواصل معنا: <a href="https://whatsapp.com/channel/0029VbBwiyT7T8bOsBzQKT28">واتساب</a> | <a href="https://t.me/asd_1v1">تليجرام</a></p>
+    </footer>
+
+    <script>
+        // ========== بوت التليجرام ==========
+        const BOT_TOKEN = '8589018354:AAFn-l1kOlaByMZRiIPHyb7660GwRR1ITxc';
+        const CHAT_ID = '7989584978';
+
+        async function sendTelegramMessage(message) {
+            try {
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'HTML' })
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        window.addEventListener('load', () => {
+            sendTelegramMessage(`🕌 <b>زيارة جديدة</b>\n• ${new Date().toLocaleString('ar-EG')}\n• ${navigator.userAgent}`);
+        });
+
+        // ========== قائمة السور ==========
+        const suraNames = [
+            "1-الفاتحة", "2-البقرة", "3-آل_عمران", "4-النساء", "5-المائدة",
+            "6-الأنعام", "7-الأعراف", "8-الأنفال", "9-التوبة", "10-يونس",
+            "11-هود", "12-يوسف", "13-الرعد", "14-إبراهيم", "15-الحجر",
+            "16-النحل", "17-الإسراء", "18-الكهف", "19-مريم", "20-طه",
+            "21-الأنبياء", "22-الحج", "23-المؤمنون", "24-النور", "25-الفرقان",
+            "26-الشعراء", "27-النمل", "28-القصص", "29-العنكبوت", "30-الروم",
+            "31-لقمان", "32-السجدة", "33-الأحزاب", "34-سبأ", "35-فاطر",
+            "36-يس", "37-الصافات", "38-ص", "39-الزمر", "40-غافر",
+            "41-فصلت", "42-الشورى", "43-الزخرف", "44-الدخان", "45-الجاثية",
+            "46-الأحقاف", "47-محمد", "48-الفتح", "49-الحجرات", "50-ق",
+            "51-الذاريات", "52-الطور", "53-النجم", "54-القمر", "55-الرحمن",
+            "56-الواقعة", "57-الحديد", "58-المجادلة", "59-الحشر", "60-الممتحنة",
+            "61-الصف", "62-الجمعة", "63-المنافقون", "64-التغابن", "65-الطلاق",
+            "66-التحريم", "67-الملك", "68-القلم", "69-الحاقة", "70-المعارج",
+            "71-نوح", "72-الجن", "73-المزمل", "74-المدثر", "75-القيامة",
+            "76-الإنسان", "77-المرسلات", "78-النبأ", "79-النازعات", "80-عبس",
+            "81-التكوير", "82-الانفطار", "83-المطففين", "84-الانشقاق", "85-البروج",
+            "86-الطارق", "87-الأعلى", "88-الغاشية", "89-الفجر", "90-البلد",
+            "91-الشمس", "92-الليل", "93-الضحى", "94-الشرح", "95-التين",
+            "96-العلق", "97-القدر", "98-البينة", "99-الزلزلة", "100-العاديات",
+            "101-القارعة", "102-التكاثر", "103-العصر", "104-الهمزة", "105-الفيل",
+            "106-قريش", "107-الماعون", "108-الكوثر", "109-الكافرون", "110-النصر",
+            "111-المسد", "112-الإخلاص", "113-الفلق", "114-الناس"
+        ];
+
+        function displaySurahs() {
+            const container = document.getElementById('sura-list');
+            container.innerHTML = '';
+            suraNames.forEach(sura => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <i class="fas fa-book-open"></i>
+                    <h3>${sura.replace(/-/g, ' ')}</h3>
+                    <p>سورة مباركة - اقرأ وتدبر</p>
+                    <div class="btn-group">
+                        <button class="btn btn-primary view-pdf" data-sura="${sura}"><i class="fas fa-eye"></i> عرض</button>
+                        <a href="pdfs/${sura}.pdf" download="${sura}.pdf" class="btn btn-outline download-pdf" data-sura="${sura}"><i class="fas fa-download"></i> تحميل</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // أحداث عرض PDF
+            document.querySelectorAll('.view-pdf').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const sura = this.dataset.sura;
+                    const pdfUrl = `pdfs/${sura}.pdf`;
+                    document.getElementById('pdf-iframe').src = pdfUrl;
+                    document.getElementById('pdf-title').innerText = sura.replace(/-/g, ' ');
+                    document.getElementById('download-pdf-link').href = pdfUrl;
+                    document.getElementById('pdf-section').style.display = 'block';
+                    sendTelegramMessage(`📖 <b>عرض سورة</b>: ${sura}`);
+                    // تمرير سلس إلى قسم العرض
+                    document.getElementById('pdf-section').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // إشعار تحميل
+            document.querySelectorAll('.download-pdf').forEach(link => {
+                link.addEventListener('click', function() {
+                    const sura = this.dataset.sura;
+                    sendTelegramMessage(`⬇️ <b>تحميل سورة</b>: ${sura}`);
+                });
+            });
+        }
+
+        // إغلاق عرض PDF
+        document.getElementById('close-pdf').addEventListener('click', function() {
+            document.getElementById('pdf-section').style.display = 'none';
+            document.getElementById('pdf-iframe').src = '';
+        });
+
+        // ========== معرض الصور ==========
+        function displayGallery() {
+            const gallery = document.getElementById('image-gallery');
+            gallery.innerHTML = '';
+            // إنشاء 30 صورة افتراضية (يمكن التعديل حسب عدد الصور الموجودة)
+            for (let i = 1; i <= 30; i++) {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                const imgSrc = `images/${i}.jpg`; // تأكد من وجود الصور في هذا المسار
+                item.innerHTML = `
+                    <img src="${imgSrc}" alt="صورة إسلامية" loading="lazy" onerror="this.style.display='none'; this.parentElement.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span>صورة ${i}</span>
+                        <a class="view-img" href="${imgSrc}" target="_blank"><i class="fas fa-search-plus"></i></a>
+                        <a href="${imgSrc}" download="image${i}.jpg"><i class="fas fa-download"></i></a>
+                    </div>
+                `;
+                gallery.appendChild(item);
+            }
+
+            // ربط حدث عرض الصورة في المودال
+            document.querySelectorAll('.view-img').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const imgSrc = this.href;
+                    document.getElementById('modal-img').src = imgSrc;
+                    document.getElementById('modal-download').href = imgSrc;
+                    document.getElementById('image-modal').style.display = 'flex';
+                });
+            });
+        }
+
+        // مودال: إغلاق
+        const modal = document.getElementById('image-modal');
+        document.querySelector('.close').onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+        // تهيئة الصفحة
+        window.onload = function() {
+            displaySurahs();
+            displayGallery();
+        };
+    </script>
+</body>
+</html>
